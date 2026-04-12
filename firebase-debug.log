@@ -1,0 +1,428 @@
+[debug] [2026-04-11T21:51:58.952Z] ----------------------------------------------------------------------
+[debug] [2026-04-11T21:51:58.954Z] Command:       /opt/homebrew/Cellar/node/23.7.0/bin/node /opt/homebrew/bin/firebase deploy --only firestore:rules --project suivo-workspace
+[debug] [2026-04-11T21:51:58.954Z] CLI Version:   15.5.1
+[debug] [2026-04-11T21:51:58.954Z] Platform:      darwin
+[debug] [2026-04-11T21:51:58.954Z] Node Version:  v23.7.0
+[debug] [2026-04-11T21:51:58.954Z] Time:          Sat Apr 11 2026 17:51:58 GMT-0400 (Eastern Daylight Time)
+[debug] [2026-04-11T21:51:58.954Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-11T21:51:59.818Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-11T21:51:59.819Z] > authorizing via signed-in user (jaydon.haghighi@gmail.com)
+[debug] [2026-04-11T21:51:59.819Z] [iam] checking project suivo-workspace for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-04-11T21:51:59.820Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:51:59.820Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:51:59.820Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/suivo-workspace:testIamPermissions [none]
+[debug] [2026-04-11T21:51:59.820Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/suivo-workspace:testIamPermissions  x-goog-user-project=suivo-workspace
+[debug] [2026-04-11T21:51:59.820Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/suivo-workspace:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-04-11T21:52:00.389Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/suivo-workspace:testIamPermissions 200
+[debug] [2026-04-11T21:52:00.389Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/suivo-workspace:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'suivo-workspace'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-04-11T21:52:00.391Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:00.391Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:00.391Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/suivo-workspace/databases/(default) [none]
+[debug] [2026-04-11T21:52:00.817Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/suivo-workspace/databases/(default) 200
+[debug] [2026-04-11T21:52:00.817Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/suivo-workspace/databases/(default) {"name":"projects/suivo-workspace/databases/(default)","uid":"9fafceb5-43e5-4d3b-8d65-19afe76f34e7","createTime":"2026-04-11T21:37:42.335952Z","updateTime":"2026-04-11T21:37:42.335952Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-04-11T21:37:42.335952Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IJjliZPk5pMDMLWs0+fj5pMD"}
+[info] i  firestore: reading indexes from firestore.indexes.json... 
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-04-11T21:52:00.819Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:00.819Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:00.819Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace:test [none]
+[debug] [2026-04-11T21:52:00.819Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace:test [omitted]
+[debug] [2026-04-11T21:52:01.209Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace:test 200
+[debug] [2026-04-11T21:52:01.209Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace:test {}
+[info] ✔  cloud.firestore: rules file firestore.rules compiled successfully 
+[debug] [2026-04-11T21:52:01.210Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.210Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.210Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases pageSize=10&pageToken=
+[debug] [2026-04-11T21:52:01.381Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases 200
+[debug] [2026-04-11T21:52:01.381Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases {"releases":[{"name":"projects/suivo-workspace/releases/cloud.firestore","rulesetName":"projects/suivo-workspace/rulesets/1eb65eeb-4e98-47ae-9920-f655011eab23","createTime":"2026-04-11T21:37:43.810111Z","updateTime":"2026-04-11T21:38:23.344287Z"}]}
+[debug] [2026-04-11T21:52:01.381Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.381Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.381Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets/1eb65eeb-4e98-47ae-9920-f655011eab23 [none]
+[debug] [2026-04-11T21:52:01.509Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets/1eb65eeb-4e98-47ae-9920-f655011eab23 200
+[debug] [2026-04-11T21:52:01.509Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets/1eb65eeb-4e98-47ae-9920-f655011eab23 [omitted]
+[info] i  firestore: uploading rules firestore.rules... 
+[debug] [2026-04-11T21:52:01.509Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.509Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.509Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets [none]
+[debug] [2026-04-11T21:52:01.509Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets [omitted]
+[debug] [2026-04-11T21:52:01.857Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets 200
+[debug] [2026-04-11T21:52:01.857Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/suivo-workspace/rulesets {"name":"projects/suivo-workspace/rulesets/014d7606-2de9-45f4-a261-734dbf761a8b","source":{"files":[{"content":"rules_version = '2';\n\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function signedIn() {\n      return request.auth != null;\n    }\n\n    function workspacePath(workspaceId) {\n      return /databases/$(database)/documents/workspaces/$(workspaceId);\n    }\n\n    function membershipPath(workspaceId, userId) {\n      return /databases/$(database)/documents/workspaces/$(workspaceId)/memberships/$(userId);\n    }\n\n    function invitePath(workspaceId) {\n      return /databases/$(database)/documents/workspaces/$(workspaceId)/invites/$(request.auth.token.email);\n    }\n\n    function isWorkspaceMember(workspaceId) {\n      return signedIn() && exists(membershipPath(workspaceId, request.auth.uid));\n    }\n\n    function isWorkspaceMemberAfter(workspaceId) {\n      return signedIn() && existsAfter(membershipPath(workspaceId, request.auth.uid));\n    }\n\n    function isWorkspaceOwner(workspaceId) {\n      return isWorkspaceMember(workspaceId)\n        && get(membershipPath(workspaceId, request.auth.uid)).data.role == \"owner\";\n    }\n\n    function hasWorkspaceInvite(workspaceId) {\n      return signedIn()\n        && request.auth.token.email != null\n        && exists(invitePath(workspaceId));\n    }\n\n    match /users/{userId} {\n      allow read: if signedIn();\n      allow create, update: if signedIn() && request.auth.uid == userId;\n      allow delete: if false;\n    }\n\n    match /workspaces/{workspaceId} {\n      allow read: if isWorkspaceMember(workspaceId);\n      allow create: if signedIn()\n        && request.resource.data.createdBy == request.auth.uid\n        && request.resource.data.archivedState == \"active\";\n      allow update: if isWorkspaceOwner(workspaceId);\n      allow delete: if false;\n\n      match /memberships/{userId} {\n        allow read: if isWorkspaceMember(workspaceId)\n          || (signedIn() && resource.data.userId == request.auth.uid);\n        allow create: if signedIn()\n          && request.auth.uid == userId\n          && request.resource.data.userId == request.auth.uid\n          && request.resource.data.workspaceId == workspaceId\n          && (\n            (\n              getAfter(workspacePath(workspaceId)).data.createdBy == request.auth.uid\n              && request.resource.data.role == \"owner\"\n            )\n            || (\n              hasWorkspaceInvite(workspaceId)\n              && get(invitePath(workspaceId)).data.role == request.resource.data.role\n            )\n          );\n        allow update: if isWorkspaceOwner(workspaceId);\n        allow delete: if false;\n      }\n\n      match /invites/{inviteId} {\n        allow read: if isWorkspaceOwner(workspaceId)\n          || (\n            signedIn()\n            && request.auth.token.email != null\n            && resource.data.emailLower == request.auth.token.email\n          );\n        allow create: if isWorkspaceOwner(workspaceId)\n          && request.resource.data.workspaceId == workspaceId;\n        allow update: if isWorkspaceOwner(workspaceId)\n          || (\n            signedIn()\n            && request.auth.token.email != null\n            && resource.data.emailLower == request.auth.token.email\n            && request.resource.data.status == \"accepted\"\n          );\n        allow delete: if isWorkspaceOwner(workspaceId);\n      }\n\n      match /projects/{projectId} {\n        allow read: if isWorkspaceMember(workspaceId);\n        allow create, update: if isWorkspaceMemberAfter(workspaceId)\n          && request.resource.data.workspaceId == workspaceId;\n        allow delete: if false;\n\n        match /folders/{folderId} {\n          allow read: if isWorkspaceMember(workspaceId);\n          allow create, update: if isWorkspaceMemberAfter(workspaceId)\n            && request.resource.data.workspaceId == workspaceId\n            && request.resource.data.projectId == projectId;\n          allow delete: if false;\n        }\n\n        match /documents/{documentId} {\n          allow read: if isWorkspaceMember(workspaceId);\n          allow create, update: if isWorkspaceMemberAfter(workspaceId)\n            && request.resource.data.workspaceId == workspaceId\n            && request.resource.data.projectId == projectId;\n          allow delete: if false;\n\n          match /updates/{updateId} {\n            allow read: if isWorkspaceMember(workspaceId);\n            allow create: if isWorkspaceMemberAfter(workspaceId);\n            allow update, delete: if false;\n          }\n\n          match /presence/{presenceId} {\n            allow read: if isWorkspaceMember(workspaceId);\n            allow create, update, delete: if isWorkspaceMemberAfter(workspaceId)\n              && request.auth.uid == presenceId;\n          }\n        }\n\n        match /boards/{boardId} {\n          allow read: if isWorkspaceMember(workspaceId);\n          allow create, update: if isWorkspaceMemberAfter(workspaceId)\n            && request.resource.data.workspaceId == workspaceId\n            && request.resource.data.projectId == projectId;\n          allow delete: if false;\n\n          match /columns/{columnId} {\n            allow read: if isWorkspaceMember(workspaceId);\n            allow create, update: if isWorkspaceMemberAfter(workspaceId)\n              && request.resource.data.workspaceId == workspaceId\n              && request.resource.data.projectId == projectId\n              && request.resource.data.boardId == boardId;\n            allow delete: if false;\n          }\n\n          match /cards/{cardId} {\n            allow read: if isWorkspaceMember(workspaceId);\n            allow create, update: if isWorkspaceMemberAfter(workspaceId)\n              && request.resource.data.workspaceId == workspaceId\n              && request.resource.data.projectId == projectId\n              && request.resource.data.boardId == boardId;\n            allow delete: if false;\n          }\n        }\n      }\n    }\n  }\n}\n","name":"firestore.rules"}]},"createTime":"2026-04-11T21:52:01.857551Z","metadata":{"services":["cloud.firestore"]}}
+[debug] [2026-04-11T21:52:01.857Z] [rules] created ruleset projects/suivo-workspace/rulesets/014d7606-2de9-45f4-a261-734dbf761a8b
+[debug] [2026-04-11T21:52:01.858Z] [rules] releasing cloud.firestore/(default) with ruleset projects/suivo-workspace/rulesets/014d7606-2de9-45f4-a261-734dbf761a8b
+[debug] [2026-04-11T21:52:01.858Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.858Z] Checked if tokens are valid: true, expires at: 1775945245786
+[debug] [2026-04-11T21:52:01.858Z] >>> [apiv2][query] PATCH https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases/cloud.firestore/(default) [none]
+[debug] [2026-04-11T21:52:01.858Z] >>> [apiv2][body] PATCH https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases/cloud.firestore/(default) {"release":{"name":"projects/suivo-workspace/releases/cloud.firestore/(default)","rulesetName":"projects/suivo-workspace/rulesets/014d7606-2de9-45f4-a261-734dbf761a8b"}}
+[debug] [2026-04-11T21:52:02.255Z] <<< [apiv2][status] PATCH https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases/cloud.firestore/(default) 200
+[debug] [2026-04-11T21:52:02.255Z] <<< [apiv2][body] PATCH https://firebaserules.googleapis.com/v1/projects/suivo-workspace/releases/cloud.firestore/(default) {"name":"projects/suivo-workspace/releases/cloud.firestore","rulesetName":"projects/suivo-workspace/rulesets/014d7606-2de9-45f4-a261-734dbf761a8b","createTime":"2026-04-11T21:37:43.810111Z","updateTime":"2026-04-11T21:52:02.222975Z"}
+[debug] [2026-04-11T21:52:02.255Z] [rules] updated release projects/suivo-workspace/releases/cloud.firestore
+[info] ✔  firestore: released rules firestore.rules to cloud.firestore 
+[info] 
+[info] ✔  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/suivo-workspace/overview
+[debug] [2026-04-11T21:54:05.836Z] ----------------------------------------------------------------------
+[debug] [2026-04-11T21:54:05.837Z] Command:       /opt/homebrew/Cellar/node/23.7.0/bin/node /Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore npm run test:rules
+[debug] [2026-04-11T21:54:05.838Z] CLI Version:   15.14.0
+[debug] [2026-04-11T21:54:05.838Z] Platform:      darwin
+[debug] [2026-04-11T21:54:05.838Z] Node Version:  v23.7.0
+[debug] [2026-04-11T21:54:05.838Z] Time:          Sat Apr 11 2026 17:54:05 GMT-0400 (Eastern Daylight Time)
+[debug] [2026-04-11T21:54:05.838Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-11T21:54:06.685Z] openjdk version "22.0.2" 2024-07-16
+
+[debug] [2026-04-11T21:54:06.686Z] OpenJDK Runtime Environment Corretto-22.0.2.9.1 (build 22.0.2+9-FR)
+OpenJDK 64-Bit Server VM Corretto-22.0.2.9.1 (build 22.0.2+9-FR, mixed mode, sharing)
+
+[debug] [2026-04-11T21:54:06.699Z] Parsed Java major version: 22
+[info] i  emulators: Starting emulators: auth, firestore {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore"}}
+[info] i  emulators: Detected demo project ID "demo-boardly", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-boardly\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-04-11T21:54:07.060Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:54:07.061Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:54:07.061Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:54:07.061Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:54:07.061Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-04-11T21:54:07.063Z] Write emulator hub locator at /var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/hub-demo-boardly.json
+[debug] [2026-04-11T21:54:07.067Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2026-04-11T21:54:07.067Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
+[debug] [2026-04-11T21:54:07.067Z] Starting Firestore Emulator with command {"binary":"java","args":["-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","demo-boardly","--rules","/Users/haghighi/Documents/Projects/boardly/firestore.rules","--single_project_mode",true],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"java\",\"args\":[\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"demo-boardly\",\"--rules\",\"/Users/haghighi/Documents/Projects/boardly/firestore.rules\",\"--single_project_mode\",true],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
+[info] i  firestore: Firestore Emulator logging to firestore-debug.log {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator logging to firestore-debug.log"}}
+[debug] [2026-04-11T21:54:07.766Z] Apr 11, 2026 5:54:07 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+INFO: Started WebSocket server on ws://127.0.0.1:9150
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:54:07 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\nINFO: Started WebSocket server on ws://127.0.0.1:9150\n"}}
+[debug] [2026-04-11T21:54:07.780Z] 
+API endpoint: http:// {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://"}}
+[debug] [2026-04-11T21:54:07.781Z] 127.0.0.1:8080
+Database Edition: STANDARD
+Database Mode: CLOUD_FIRESTORE
+
+If you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:
+
+   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+
+If you are running a Firestore in Datastore Mode project, run:
+
+   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080
+
+Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
+Dev App Server is now running.
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"127.0.0.1:8080\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\nDev App Server is now running.\n\n"}}
+[info] ✔  firestore: Firestore Emulator was started in standard edition. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator was started in standard edition."}}
+[info] ✔  firestore: Firestore Emulator UI websocket is running on 9150. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator UI websocket is running on 9150."}}
+[debug] [2026-04-11T21:54:10.496Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] i  Running script: npm run test:rules 
+[debug] [2026-04-11T21:54:10.497Z] Running npm run test:rules with environment {"RUST_LOG":"warn","VSCODE_CRASH_REPORTER_PROCESS_TYPE":"extensionHost","NODE":"/opt/homebrew/Cellar/node/23.7.0/bin/node","INIT_CWD":"/Users/haghighi/Documents/Projects/boardly","TERM":"dumb","SHELL":"/bin/zsh","TMPDIR":"/var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/","HOMEBREW_REPOSITORY":"/opt/homebrew","npm_config_global_prefix":"/opt/homebrew","MallocNanoZone":"0","COLOR":"0","NO_COLOR":"1","npm_config_noproxy":"","npm_config_local_prefix":"/Users/haghighi/Documents/Projects/boardly","ZSH":"/Users/haghighi/.oh-my-zsh","LC_ALL":"C.UTF-8","USER":"haghighi","LS_COLORS":"di=1;36:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43","COMMAND_MODE":"unix2003","npm_config_globalconfig":"/opt/homebrew/etc/npmrc","SSH_AUTH_SOCK":"/private/tmp/com.apple.launchd.yiB6I0NReb/Listeners","__CF_USER_TEXT_ENCODING":"0x1F5:0x0:0x52","npm_execpath":"/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js","PAGER":"less","ELECTRON_RUN_AS_NODE":"1","LSCOLORS":"Gxfxcxdxbxegedabagacad","PATH":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin:/Users/haghighi/Documents/Projects/node_modules/.bin:/Users/haghighi/Documents/node_modules/.bin:/Users/haghighi/node_modules/.bin:/Users/node_modules/.bin:/node_modules/.bin:/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/Users/haghighi/.codex/tmp/arg0/codex-arg06xdeVc:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Users/haghighi/.vscode/extensions/openai.chatgpt-26.409.20454-darwin-arm64/bin/macos-aarch64","npm_package_json":"/Users/haghighi/Documents/Projects/boardly/package.json","_":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase","LaunchInstanceID":"9ADC0AA4-2D69-46E3-9A56-C05FAD145A5C","npm_config_userconfig":"/Users/haghighi/.npmrc","npm_config_init_module":"/Users/haghighi/.npm-init.js","__CFBundleIdentifier":"com.microsoft.VSCode","CODEX_THREAD_ID":"019d7dd1-5eb1-7862-a728-6abb408f8b0e","npm_command":"run","PWD":"/Users/haghighi/Documents/Projects/boardly","VSCODE_HANDLES_UNCAUGHT_ERRORS":"true","npm_lifecycle_event":"emulators:test","EDITOR":"vi","VSCODE_ESM_ENTRYPOINT":"vs/workbench/api/node/extensionHostProcess","npm_package_name":"boardly","LANG":"C.UTF-8","npm_config_npm_version":"11.6.2","XPC_FLAGS":"0x0","CODEX_CI":"1","MACH_PORT_RENDEZVOUS_PEER_VALDATION":"0","npm_config_node_gyp":"/opt/homebrew/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js","npm_package_version":"0.1.0","XPC_SERVICE_NAME":"0","SHLVL":"1","HOME":"/Users/haghighi","VSCODE_NLS_CONFIG":"{\"userLocale\":\"en-us\",\"osLocale\":\"en-ca\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"/Applications/Visual Studio Code.app/Contents/Resources/app/out/nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}","HOMEBREW_PREFIX":"/opt/homebrew","APPLICATION_INSIGHTS_NO_STATSBEAT":"true","GH_PAGER":"cat","npm_config_cache":"/Users/haghighi/.npm","LOGNAME":"haghighi","LESS":"-R","npm_lifecycle_script":"firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore \"npm run test:rules\"","VSCODE_IPC_HOOK":"/Users/haghighi/Library/Application Support/Code/1.11-main.sock","VSCODE_CODE_CACHE_PATH":"/Users/haghighi/Library/Application Support/Code/CachedData/e7fb5e96c0730b9deb70b33781f98e2f35975036","LC_CTYPE":"C.UTF-8","npm_config_user_agent":"npm/11.6.2 node/v23.7.0 darwin arm64 workspaces/false","VSCODE_PID":"672","INFOPATH":"/opt/homebrew/share/info:/opt/homebrew/share/info:","HOMEBREW_CELLAR":"/opt/homebrew/Cellar","GIT_PAGER":"cat","VSCODE_CWD":"/","SECURITYSESSIONID":"186b2","DEBUG":"release","npm_node_execpath":"/opt/homebrew/Cellar/node/23.7.0/bin/node","npm_config_prefix":"/opt/homebrew","COLORTERM":"","CODEX_INTERNAL_ORIGINATOR_OVERRIDE":"codex_vscode","IS_FIREBASE_CLI":"true","GCLOUD_PROJECT":"demo-boardly","FIREBASE_CONFIG":"{\"projectId\":\"demo-boardly\",\"storageBucket\":\"demo-boardly.appspot.com\",\"databaseURL\":\"https://demo-boardly.firebaseio.com\"}","FIREBASE_EMULATOR_HUB":"127.0.0.1:4400","FIREBASE_AUTH_EMULATOR_HOST":"127.0.0.1:9099","FIRESTORE_EMULATOR_HOST":"127.0.0.1:8080","FIREBASE_FIRESTORE_EMULATOR_ADDRESS":"127.0.0.1:8080"}
+[warn] ⚠  Script exited unsuccessfully (code 1) 
+[info] i  emulators: Shutting down emulators. {"metadata":{"emulator":{"name":"hub"},"message":"Shutting down emulators."}}
+[info] i  firestore: Stopping Firestore Emulator {"metadata":{"emulator":{"name":"firestore"},"message":"Stopping Firestore Emulator"}}
+[debug] [2026-04-11T21:54:11.744Z] *** shutting down gRPC server since JVM is shutting down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** shutting down gRPC server since JVM is shutting down\n"}}
+[debug] [2026-04-11T21:54:11.749Z] *** server shut down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** server shut down\n"}}
+[info] i  auth: Stopping Authentication Emulator {"metadata":{"emulator":{"name":"auth"},"message":"Stopping Authentication Emulator"}}
+[info] i  hub: Stopping emulator hub {"metadata":{"emulator":{"name":"hub"},"message":"Stopping emulator hub"}}
+[info] i  logging: Stopping Logging Emulator {"metadata":{"emulator":{"name":"logging"},"message":"Stopping Logging Emulator"}}
+[debug] [2026-04-11T21:54:12.118Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[error] 
+[error] Error: Script "npm run test:rules" exited with code 1
+[debug] [2026-04-11T21:54:12.426Z] Found emulator hub locator: {"version":"15.14.0","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":58708}
+[debug] [2026-04-11T21:59:02.651Z] ----------------------------------------------------------------------
+[debug] [2026-04-11T21:59:02.652Z] Command:       /opt/homebrew/Cellar/node/23.7.0/bin/node /Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore npm run test:rules
+[debug] [2026-04-11T21:59:02.653Z] CLI Version:   15.14.0
+[debug] [2026-04-11T21:59:02.653Z] Platform:      darwin
+[debug] [2026-04-11T21:59:02.653Z] Node Version:  v23.7.0
+[debug] [2026-04-11T21:59:02.653Z] Time:          Sat Apr 11 2026 17:59:02 GMT-0400 (Eastern Daylight Time)
+[debug] [2026-04-11T21:59:02.653Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-11T21:59:03.421Z] openjdk version "22.0.2" 2024-07-16
+
+[debug] [2026-04-11T21:59:03.421Z] OpenJDK Runtime Environment Corretto-22.0.2.9.1 (build 22.0.2+9-FR)
+OpenJDK 64-Bit Server VM Corretto-22.0.2.9.1 (build 22.0.2+9-FR, mixed mode, sharing)
+
+[debug] [2026-04-11T21:59:03.424Z] Parsed Java major version: 22
+[info] i  emulators: Starting emulators: auth, firestore {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore"}}
+[info] i  emulators: Detected demo project ID "demo-boardly", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-boardly\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-04-11T21:59:03.746Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:59:03.746Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:59:03.746Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:59:03.746Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T21:59:03.746Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-04-11T21:59:03.748Z] Write emulator hub locator at /var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/hub-demo-boardly.json
+[debug] [2026-04-11T21:59:03.751Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2026-04-11T21:59:03.752Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
+[debug] [2026-04-11T21:59:03.752Z] Starting Firestore Emulator with command {"binary":"java","args":["-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","demo-boardly","--rules","/Users/haghighi/Documents/Projects/boardly/firestore.rules","--single_project_mode",true],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"java\",\"args\":[\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"demo-boardly\",\"--rules\",\"/Users/haghighi/Documents/Projects/boardly/firestore.rules\",\"--single_project_mode\",true],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
+[info] i  firestore: Firestore Emulator logging to firestore-debug.log {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator logging to firestore-debug.log"}}
+[debug] [2026-04-11T21:59:04.469Z] Apr 11, 2026 5:59:04 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+INFO: Started WebSocket server on ws://127.0.0.1:9150
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:59:04 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\nINFO: Started WebSocket server on ws://127.0.0.1:9150\n"}}
+[debug] [2026-04-11T21:59:04.483Z] 
+API endpoint: http:// {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://"}}
+[debug] [2026-04-11T21:59:04.483Z] 127.0.0.1:8080
+Database Edition: STANDARD
+Database Mode: CLOUD_FIRESTORE
+
+If you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:
+
+   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+
+If you are running a Firestore in Datastore Mode project, run:
+
+   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080
+
+Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
+Dev App Server is now running.
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"127.0.0.1:8080\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\nDev App Server is now running.\n\n"}}
+[info] ✔  firestore: Firestore Emulator was started in standard edition. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator was started in standard edition."}}
+[info] ✔  firestore: Firestore Emulator UI websocket is running on 9150. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator UI websocket is running on 9150."}}
+[debug] [2026-04-11T21:59:07.171Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] i  Running script: npm run test:rules 
+[debug] [2026-04-11T21:59:07.172Z] Running npm run test:rules with environment {"RUST_LOG":"warn","VSCODE_CRASH_REPORTER_PROCESS_TYPE":"extensionHost","NODE":"/opt/homebrew/Cellar/node/23.7.0/bin/node","INIT_CWD":"/Users/haghighi/Documents/Projects/boardly","TERM":"dumb","SHELL":"/bin/zsh","TMPDIR":"/var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/","HOMEBREW_REPOSITORY":"/opt/homebrew","npm_config_global_prefix":"/opt/homebrew","MallocNanoZone":"0","COLOR":"0","NO_COLOR":"1","npm_config_noproxy":"","npm_config_local_prefix":"/Users/haghighi/Documents/Projects/boardly","ZSH":"/Users/haghighi/.oh-my-zsh","LC_ALL":"C.UTF-8","USER":"haghighi","LS_COLORS":"di=1;36:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43","COMMAND_MODE":"unix2003","npm_config_globalconfig":"/opt/homebrew/etc/npmrc","SSH_AUTH_SOCK":"/private/tmp/com.apple.launchd.yiB6I0NReb/Listeners","__CF_USER_TEXT_ENCODING":"0x1F5:0x0:0x52","npm_execpath":"/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js","PAGER":"less","ELECTRON_RUN_AS_NODE":"1","LSCOLORS":"Gxfxcxdxbxegedabagacad","PATH":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin:/Users/haghighi/Documents/Projects/node_modules/.bin:/Users/haghighi/Documents/node_modules/.bin:/Users/haghighi/node_modules/.bin:/Users/node_modules/.bin:/node_modules/.bin:/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/Users/haghighi/.codex/tmp/arg0/codex-arg06xdeVc:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Users/haghighi/.vscode/extensions/openai.chatgpt-26.409.20454-darwin-arm64/bin/macos-aarch64","npm_package_json":"/Users/haghighi/Documents/Projects/boardly/package.json","_":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase","LaunchInstanceID":"9ADC0AA4-2D69-46E3-9A56-C05FAD145A5C","npm_config_userconfig":"/Users/haghighi/.npmrc","npm_config_init_module":"/Users/haghighi/.npm-init.js","__CFBundleIdentifier":"com.microsoft.VSCode","CODEX_THREAD_ID":"019d7dd1-5eb1-7862-a728-6abb408f8b0e","npm_command":"run","PWD":"/Users/haghighi/Documents/Projects/boardly","VSCODE_HANDLES_UNCAUGHT_ERRORS":"true","npm_lifecycle_event":"emulators:test","EDITOR":"vi","VSCODE_ESM_ENTRYPOINT":"vs/workbench/api/node/extensionHostProcess","npm_package_name":"boardly","LANG":"C.UTF-8","npm_config_npm_version":"11.6.2","XPC_FLAGS":"0x0","CODEX_CI":"1","MACH_PORT_RENDEZVOUS_PEER_VALDATION":"0","npm_config_node_gyp":"/opt/homebrew/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js","npm_package_version":"0.1.0","XPC_SERVICE_NAME":"0","SHLVL":"1","HOME":"/Users/haghighi","VSCODE_NLS_CONFIG":"{\"userLocale\":\"en-us\",\"osLocale\":\"en-ca\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"/Applications/Visual Studio Code.app/Contents/Resources/app/out/nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}","HOMEBREW_PREFIX":"/opt/homebrew","APPLICATION_INSIGHTS_NO_STATSBEAT":"true","GH_PAGER":"cat","npm_config_cache":"/Users/haghighi/.npm","LOGNAME":"haghighi","LESS":"-R","npm_lifecycle_script":"firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore \"npm run test:rules\"","VSCODE_IPC_HOOK":"/Users/haghighi/Library/Application Support/Code/1.11-main.sock","VSCODE_CODE_CACHE_PATH":"/Users/haghighi/Library/Application Support/Code/CachedData/e7fb5e96c0730b9deb70b33781f98e2f35975036","LC_CTYPE":"C.UTF-8","npm_config_user_agent":"npm/11.6.2 node/v23.7.0 darwin arm64 workspaces/false","VSCODE_PID":"672","INFOPATH":"/opt/homebrew/share/info:/opt/homebrew/share/info:","HOMEBREW_CELLAR":"/opt/homebrew/Cellar","GIT_PAGER":"cat","VSCODE_CWD":"/","SECURITYSESSIONID":"186b2","DEBUG":"release","npm_node_execpath":"/opt/homebrew/Cellar/node/23.7.0/bin/node","npm_config_prefix":"/opt/homebrew","COLORTERM":"","CODEX_INTERNAL_ORIGINATOR_OVERRIDE":"codex_vscode","IS_FIREBASE_CLI":"true","GCLOUD_PROJECT":"demo-boardly","FIREBASE_CONFIG":"{\"projectId\":\"demo-boardly\",\"storageBucket\":\"demo-boardly.appspot.com\",\"databaseURL\":\"https://demo-boardly.firebaseio.com\"}","FIREBASE_EMULATOR_HUB":"127.0.0.1:4400","FIREBASE_AUTH_EMULATOR_HOST":"127.0.0.1:9099","FIRESTORE_EMULATOR_HOST":"127.0.0.1:8080","FIREBASE_FIRESTORE_EMULATOR_ADDRESS":"127.0.0.1:8080"}
+[debug] [2026-04-11T21:59:08.426Z] Apr 11, 2026 5:59:08 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:59:08 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected non-HTTP/2 connection.\n"}}
+[debug] [2026-04-11T21:59:08.515Z] Apr 11, 2026 5:59:08 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:59:08 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T21:59:09.095Z] Apr 11, 2026 5:59:09 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:59:09 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T21:59:09.220Z] Apr 11, 2026 5:59:09 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:59:09 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T21:59:09.238Z] Apr 11, 2026 5:59:09 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 5:59:09 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[warn] ⚠  Script exited unsuccessfully (code 1) 
+[info] i  emulators: Shutting down emulators. {"metadata":{"emulator":{"name":"hub"},"message":"Shutting down emulators."}}
+[info] i  firestore: Stopping Firestore Emulator {"metadata":{"emulator":{"name":"firestore"},"message":"Stopping Firestore Emulator"}}
+[debug] [2026-04-11T21:59:09.844Z] *** shutting down gRPC server since JVM is shutting down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** shutting down gRPC server since JVM is shutting down\n"}}
+[debug] [2026-04-11T21:59:09.849Z] *** server shut down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** server shut down\n"}}
+[info] i  auth: Stopping Authentication Emulator {"metadata":{"emulator":{"name":"auth"},"message":"Stopping Authentication Emulator"}}
+[info] i  hub: Stopping emulator hub {"metadata":{"emulator":{"name":"hub"},"message":"Stopping emulator hub"}}
+[info] i  logging: Stopping Logging Emulator {"metadata":{"emulator":{"name":"logging"},"message":"Stopping Logging Emulator"}}
+[debug] [2026-04-11T21:59:10.225Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[error] 
+[error] Error: Script "npm run test:rules" exited with code 1
+[debug] [2026-04-11T21:59:10.530Z] Found emulator hub locator: {"version":"15.14.0","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":59693}
+[debug] [2026-04-11T22:00:04.765Z] ----------------------------------------------------------------------
+[debug] [2026-04-11T22:00:04.766Z] Command:       /opt/homebrew/Cellar/node/23.7.0/bin/node /Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore npm run test:rules
+[debug] [2026-04-11T22:00:04.767Z] CLI Version:   15.14.0
+[debug] [2026-04-11T22:00:04.767Z] Platform:      darwin
+[debug] [2026-04-11T22:00:04.767Z] Node Version:  v23.7.0
+[debug] [2026-04-11T22:00:04.767Z] Time:          Sat Apr 11 2026 18:00:04 GMT-0400 (Eastern Daylight Time)
+[debug] [2026-04-11T22:00:04.767Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-11T22:00:05.534Z] openjdk version "22.0.2" 2024-07-16
+
+[debug] [2026-04-11T22:00:05.534Z] OpenJDK Runtime Environment Corretto-22.0.2.9.1 (build 22.0.2+9-FR)
+OpenJDK 64-Bit Server VM Corretto-22.0.2.9.1 (build 22.0.2+9-FR, mixed mode, sharing)
+
+[debug] [2026-04-11T22:00:05.539Z] Parsed Java major version: 22
+[info] i  emulators: Starting emulators: auth, firestore {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore"}}
+[info] i  emulators: Detected demo project ID "demo-boardly", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-boardly\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-04-11T22:00:05.861Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:00:05.861Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:00:05.862Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:00:05.862Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:00:05.862Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-04-11T22:00:05.865Z] Write emulator hub locator at /var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/hub-demo-boardly.json
+[debug] [2026-04-11T22:00:05.868Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2026-04-11T22:00:05.868Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
+[debug] [2026-04-11T22:00:05.868Z] Starting Firestore Emulator with command {"binary":"java","args":["-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","demo-boardly","--rules","/Users/haghighi/Documents/Projects/boardly/firestore.rules","--single_project_mode",true],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"java\",\"args\":[\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"demo-boardly\",\"--rules\",\"/Users/haghighi/Documents/Projects/boardly/firestore.rules\",\"--single_project_mode\",true],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
+[info] i  firestore: Firestore Emulator logging to firestore-debug.log {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator logging to firestore-debug.log"}}
+[debug] [2026-04-11T22:00:06.578Z] Apr 11, 2026 6:00:06 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+INFO: Started WebSocket server on ws://127.0.0.1:9150
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:00:06 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\nINFO: Started WebSocket server on ws://127.0.0.1:9150\n"}}
+[debug] [2026-04-11T22:00:06.592Z] 
+API endpoint: http:// {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://"}}
+[debug] [2026-04-11T22:00:06.592Z] 127.0.0.1:8080
+Database Edition: STANDARD
+Database Mode: CLOUD_FIRESTORE
+
+If you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:
+
+   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+
+If you are running a Firestore in Datastore Mode project, run:
+
+   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080
+
+Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
+Dev App Server is now running.
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"127.0.0.1:8080\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\nDev App Server is now running.\n\n"}}
+[info] ✔  firestore: Firestore Emulator was started in standard edition. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator was started in standard edition."}}
+[info] ✔  firestore: Firestore Emulator UI websocket is running on 9150. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator UI websocket is running on 9150."}}
+[debug] [2026-04-11T22:00:09.265Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] i  Running script: npm run test:rules 
+[debug] [2026-04-11T22:00:09.266Z] Running npm run test:rules with environment {"RUST_LOG":"warn","VSCODE_CRASH_REPORTER_PROCESS_TYPE":"extensionHost","NODE":"/opt/homebrew/Cellar/node/23.7.0/bin/node","INIT_CWD":"/Users/haghighi/Documents/Projects/boardly","TERM":"dumb","SHELL":"/bin/zsh","TMPDIR":"/var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/","HOMEBREW_REPOSITORY":"/opt/homebrew","npm_config_global_prefix":"/opt/homebrew","MallocNanoZone":"0","COLOR":"0","NO_COLOR":"1","npm_config_noproxy":"","npm_config_local_prefix":"/Users/haghighi/Documents/Projects/boardly","ZSH":"/Users/haghighi/.oh-my-zsh","LC_ALL":"C.UTF-8","USER":"haghighi","LS_COLORS":"di=1;36:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43","COMMAND_MODE":"unix2003","npm_config_globalconfig":"/opt/homebrew/etc/npmrc","SSH_AUTH_SOCK":"/private/tmp/com.apple.launchd.yiB6I0NReb/Listeners","__CF_USER_TEXT_ENCODING":"0x1F5:0x0:0x52","npm_execpath":"/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js","PAGER":"less","ELECTRON_RUN_AS_NODE":"1","LSCOLORS":"Gxfxcxdxbxegedabagacad","PATH":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin:/Users/haghighi/Documents/Projects/node_modules/.bin:/Users/haghighi/Documents/node_modules/.bin:/Users/haghighi/node_modules/.bin:/Users/node_modules/.bin:/node_modules/.bin:/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/Users/haghighi/.codex/tmp/arg0/codex-arg06xdeVc:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Users/haghighi/.vscode/extensions/openai.chatgpt-26.409.20454-darwin-arm64/bin/macos-aarch64","npm_package_json":"/Users/haghighi/Documents/Projects/boardly/package.json","_":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase","LaunchInstanceID":"9ADC0AA4-2D69-46E3-9A56-C05FAD145A5C","npm_config_userconfig":"/Users/haghighi/.npmrc","npm_config_init_module":"/Users/haghighi/.npm-init.js","__CFBundleIdentifier":"com.microsoft.VSCode","CODEX_THREAD_ID":"019d7dd1-5eb1-7862-a728-6abb408f8b0e","npm_command":"run","PWD":"/Users/haghighi/Documents/Projects/boardly","VSCODE_HANDLES_UNCAUGHT_ERRORS":"true","npm_lifecycle_event":"emulators:test","EDITOR":"vi","VSCODE_ESM_ENTRYPOINT":"vs/workbench/api/node/extensionHostProcess","npm_package_name":"boardly","LANG":"C.UTF-8","npm_config_npm_version":"11.6.2","XPC_FLAGS":"0x0","CODEX_CI":"1","MACH_PORT_RENDEZVOUS_PEER_VALDATION":"0","npm_config_node_gyp":"/opt/homebrew/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js","npm_package_version":"0.1.0","XPC_SERVICE_NAME":"0","SHLVL":"1","HOME":"/Users/haghighi","VSCODE_NLS_CONFIG":"{\"userLocale\":\"en-us\",\"osLocale\":\"en-ca\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"/Applications/Visual Studio Code.app/Contents/Resources/app/out/nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}","HOMEBREW_PREFIX":"/opt/homebrew","APPLICATION_INSIGHTS_NO_STATSBEAT":"true","GH_PAGER":"cat","npm_config_cache":"/Users/haghighi/.npm","LOGNAME":"haghighi","LESS":"-R","npm_lifecycle_script":"firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore \"npm run test:rules\"","VSCODE_IPC_HOOK":"/Users/haghighi/Library/Application Support/Code/1.11-main.sock","VSCODE_CODE_CACHE_PATH":"/Users/haghighi/Library/Application Support/Code/CachedData/e7fb5e96c0730b9deb70b33781f98e2f35975036","LC_CTYPE":"C.UTF-8","npm_config_user_agent":"npm/11.6.2 node/v23.7.0 darwin arm64 workspaces/false","VSCODE_PID":"672","INFOPATH":"/opt/homebrew/share/info:/opt/homebrew/share/info:","HOMEBREW_CELLAR":"/opt/homebrew/Cellar","GIT_PAGER":"cat","VSCODE_CWD":"/","SECURITYSESSIONID":"186b2","DEBUG":"release","npm_node_execpath":"/opt/homebrew/Cellar/node/23.7.0/bin/node","npm_config_prefix":"/opt/homebrew","COLORTERM":"","CODEX_INTERNAL_ORIGINATOR_OVERRIDE":"codex_vscode","IS_FIREBASE_CLI":"true","GCLOUD_PROJECT":"demo-boardly","FIREBASE_CONFIG":"{\"projectId\":\"demo-boardly\",\"storageBucket\":\"demo-boardly.appspot.com\",\"databaseURL\":\"https://demo-boardly.firebaseio.com\"}","FIREBASE_EMULATOR_HUB":"127.0.0.1:4400","FIREBASE_AUTH_EMULATOR_HOST":"127.0.0.1:9099","FIRESTORE_EMULATOR_HOST":"127.0.0.1:8080","FIREBASE_FIRESTORE_EMULATOR_ADDRESS":"127.0.0.1:8080"}
+[debug] [2026-04-11T22:00:10.520Z] Apr 11, 2026 6:00:10 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:00:10 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected non-HTTP/2 connection.\n"}}
+[debug] [2026-04-11T22:00:10.606Z] Apr 11, 2026 6:00:10 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:00:10 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T22:00:11.192Z] Apr 11, 2026 6:00:11 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:00:11 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T22:00:11.544Z] Apr 11, 2026 6:00:11 P.M. com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+WARNING: Operation failed: 
+evaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96
+com.google.cloud.datastore.core.exception.DatastoreException: 
+evaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96
+	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:152)
+	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:349)
+	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:326)
+	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.checkCommit(DefaultEmulatorRulesAuthorizer.java:114)
+	at com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.commitHelper(FirestoreEmulatorHelper.java:385)
+	at com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.internalCommit(FirestoreEmulatorHelper.java:339)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.internalCommit(CloudFirestoreV1.java:1243)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.write(CloudFirestoreV1.java:1231)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.handleRequest(CloudFirestoreV1WriteStream.java:222)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.write(CloudFirestoreV1WriteStream.java:144)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:99)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:27)
+	at io.grpc.stub.ServerCalls$StreamingServerCallHandler$StreamingServerCallListener.onMessage(ServerCalls.java:262)
+	at io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)
+	at io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)
+	at io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)
+	at io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)
+	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailableInternal(ServerCallImpl.java:334)
+	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailable(ServerCallImpl.java:319)
+	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1MessagesAvailable.runInContext(ServerImpl.java:834)
+	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:00:11 P.M. com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError\nWARNING: Operation failed: \nevaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96\ncom.google.cloud.datastore.core.exception.DatastoreException: \nevaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96\n\tat com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:152)\n\tat com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:349)\n\tat com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:326)\n\tat com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.checkCommit(DefaultEmulatorRulesAuthorizer.java:114)\n\tat com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.commitHelper(FirestoreEmulatorHelper.java:385)\n\tat com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.internalCommit(FirestoreEmulatorHelper.java:339)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.internalCommit(CloudFirestoreV1.java:1243)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.write(CloudFirestoreV1.java:1231)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.handleRequest(CloudFirestoreV1WriteStream.java:222)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.write(CloudFirestoreV1WriteStream.java:144)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:99)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:27)\n\tat io.grpc.stub.ServerCalls$StreamingServerCallHandler$StreamingServerCallListener.onMessage(ServerCalls.java:262)\n\tat io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)\n\tat io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)\n\tat io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)\n\tat io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)\n\tat io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailableInternal(ServerCallImpl.java:334)\n\tat io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailable(ServerCallImpl.java:319)\n\tat io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1MessagesAvailable.runInContext(ServerImpl.java:834)\n\tat io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\n\tat io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\n\tat java.base/java.lang.Thread.run(Thread.java:1570)\n\n"}}
+[warn] ⚠  Script exited unsuccessfully (code 1) 
+[info] i  emulators: Shutting down emulators. {"metadata":{"emulator":{"name":"hub"},"message":"Shutting down emulators."}}
+[info] i  firestore: Stopping Firestore Emulator {"metadata":{"emulator":{"name":"firestore"},"message":"Stopping Firestore Emulator"}}
+[debug] [2026-04-11T22:00:12.218Z] *** shutting down gRPC server since JVM is shutting down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** shutting down gRPC server since JVM is shutting down\n"}}
+[debug] [2026-04-11T22:00:12.222Z] *** server shut down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** server shut down\n"}}
+[info] i  auth: Stopping Authentication Emulator {"metadata":{"emulator":{"name":"auth"},"message":"Stopping Authentication Emulator"}}
+[info] i  hub: Stopping emulator hub {"metadata":{"emulator":{"name":"hub"},"message":"Stopping emulator hub"}}
+[info] i  logging: Stopping Logging Emulator {"metadata":{"emulator":{"name":"logging"},"message":"Stopping Logging Emulator"}}
+[debug] [2026-04-11T22:00:12.595Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[error] 
+[error] Error: Script "npm run test:rules" exited with code 1
+[debug] [2026-04-11T22:00:12.898Z] Found emulator hub locator: {"version":"15.14.0","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":59974}
+[debug] [2026-04-11T22:00:59.999Z] ----------------------------------------------------------------------
+[debug] [2026-04-11T22:01:00.001Z] Command:       /opt/homebrew/Cellar/node/23.7.0/bin/node /Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore npm run test:rules
+[debug] [2026-04-11T22:01:00.001Z] CLI Version:   15.14.0
+[debug] [2026-04-11T22:01:00.001Z] Platform:      darwin
+[debug] [2026-04-11T22:01:00.001Z] Node Version:  v23.7.0
+[debug] [2026-04-11T22:01:00.001Z] Time:          Sat Apr 11 2026 18:01:00 GMT-0400 (Eastern Daylight Time)
+[debug] [2026-04-11T22:01:00.001Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-11T22:01:00.655Z] openjdk version "22.0.2" 2024-07-16
+
+[debug] [2026-04-11T22:01:00.656Z] OpenJDK Runtime Environment Corretto-22.0.2.9.1 (build 22.0.2+9-FR)
+OpenJDK 64-Bit Server VM Corretto-22.0.2.9.1 (build 22.0.2+9-FR, mixed mode, sharing)
+
+[debug] [2026-04-11T22:01:00.658Z] Parsed Java major version: 22
+[info] i  emulators: Starting emulators: auth, firestore {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore"}}
+[info] i  emulators: Detected demo project ID "demo-boardly", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-boardly\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-04-11T22:01:00.978Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:01:00.978Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:01:00.978Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:01:00.979Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-04-11T22:01:00.979Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-04-11T22:01:00.981Z] Write emulator hub locator at /var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/hub-demo-boardly.json
+[debug] [2026-04-11T22:01:00.987Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2026-04-11T22:01:00.987Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
+[debug] [2026-04-11T22:01:00.987Z] Starting Firestore Emulator with command {"binary":"java","args":["-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","demo-boardly","--rules","/Users/haghighi/Documents/Projects/boardly/firestore.rules","--single_project_mode",true],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"java\",\"args\":[\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"/Users/haghighi/.cache/firebase/emulators/cloud-firestore-emulator-v1.20.4.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"demo-boardly\",\"--rules\",\"/Users/haghighi/Documents/Projects/boardly/firestore.rules\",\"--single_project_mode\",true],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
+[info] i  firestore: Firestore Emulator logging to firestore-debug.log {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator logging to firestore-debug.log"}}
+[debug] [2026-04-11T22:01:01.592Z] Apr 11, 2026 6:01:01 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+INFO: Started WebSocket server on ws://127.0.0.1:9150
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:01:01 P.M. com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\nINFO: Started WebSocket server on ws://127.0.0.1:9150\n"}}
+[debug] [2026-04-11T22:01:01.604Z] 
+API endpoint: http:// {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://"}}
+[debug] [2026-04-11T22:01:01.604Z] 127.0.0.1:8080
+Database Edition: STANDARD
+Database Mode: CLOUD_FIRESTORE
+
+If you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:
+
+   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+
+If you are running a Firestore in Datastore Mode project, run:
+
+   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080
+
+Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
+Dev App Server is now running.
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"127.0.0.1:8080\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\nDev App Server is now running.\n\n"}}
+[info] ✔  firestore: Firestore Emulator was started in standard edition. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator was started in standard edition."}}
+[info] ✔  firestore: Firestore Emulator UI websocket is running on 9150. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator UI websocket is running on 9150."}}
+[debug] [2026-04-11T22:01:04.404Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] i  Running script: npm run test:rules 
+[debug] [2026-04-11T22:01:04.405Z] Running npm run test:rules with environment {"RUST_LOG":"warn","VSCODE_CRASH_REPORTER_PROCESS_TYPE":"extensionHost","NODE":"/opt/homebrew/Cellar/node/23.7.0/bin/node","INIT_CWD":"/Users/haghighi/Documents/Projects/boardly","TERM":"dumb","SHELL":"/bin/zsh","TMPDIR":"/var/folders/sm/v0lc_4sn7tvfb21d733fsg840000gn/T/","HOMEBREW_REPOSITORY":"/opt/homebrew","npm_config_global_prefix":"/opt/homebrew","MallocNanoZone":"0","COLOR":"0","NO_COLOR":"1","npm_config_noproxy":"","npm_config_local_prefix":"/Users/haghighi/Documents/Projects/boardly","ZSH":"/Users/haghighi/.oh-my-zsh","LC_ALL":"C.UTF-8","USER":"haghighi","LS_COLORS":"di=1;36:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43","COMMAND_MODE":"unix2003","npm_config_globalconfig":"/opt/homebrew/etc/npmrc","SSH_AUTH_SOCK":"/private/tmp/com.apple.launchd.yiB6I0NReb/Listeners","__CF_USER_TEXT_ENCODING":"0x1F5:0x0:0x52","npm_execpath":"/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js","PAGER":"less","ELECTRON_RUN_AS_NODE":"1","LSCOLORS":"Gxfxcxdxbxegedabagacad","PATH":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin:/Users/haghighi/Documents/Projects/node_modules/.bin:/Users/haghighi/Documents/node_modules/.bin:/Users/haghighi/node_modules/.bin:/Users/node_modules/.bin:/node_modules/.bin:/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/Users/haghighi/.codex/tmp/arg0/codex-arg06xdeVc:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Users/haghighi/.vscode/extensions/openai.chatgpt-26.409.20454-darwin-arm64/bin/macos-aarch64","npm_package_json":"/Users/haghighi/Documents/Projects/boardly/package.json","_":"/Users/haghighi/Documents/Projects/boardly/node_modules/.bin/firebase","LaunchInstanceID":"9ADC0AA4-2D69-46E3-9A56-C05FAD145A5C","npm_config_userconfig":"/Users/haghighi/.npmrc","npm_config_init_module":"/Users/haghighi/.npm-init.js","__CFBundleIdentifier":"com.microsoft.VSCode","CODEX_THREAD_ID":"019d7dd1-5eb1-7862-a728-6abb408f8b0e","npm_command":"run","PWD":"/Users/haghighi/Documents/Projects/boardly","VSCODE_HANDLES_UNCAUGHT_ERRORS":"true","npm_lifecycle_event":"emulators:test","EDITOR":"vi","VSCODE_ESM_ENTRYPOINT":"vs/workbench/api/node/extensionHostProcess","npm_package_name":"boardly","LANG":"C.UTF-8","npm_config_npm_version":"11.6.2","XPC_FLAGS":"0x0","CODEX_CI":"1","MACH_PORT_RENDEZVOUS_PEER_VALDATION":"0","npm_config_node_gyp":"/opt/homebrew/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js","npm_package_version":"0.1.0","XPC_SERVICE_NAME":"0","SHLVL":"1","HOME":"/Users/haghighi","VSCODE_NLS_CONFIG":"{\"userLocale\":\"en-us\",\"osLocale\":\"en-ca\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"/Applications/Visual Studio Code.app/Contents/Resources/app/out/nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}","HOMEBREW_PREFIX":"/opt/homebrew","APPLICATION_INSIGHTS_NO_STATSBEAT":"true","GH_PAGER":"cat","npm_config_cache":"/Users/haghighi/.npm","LOGNAME":"haghighi","LESS":"-R","npm_lifecycle_script":"firebase emulators:exec --config firebase.local.json --project demo-boardly --only auth,firestore \"npm run test:rules\"","VSCODE_IPC_HOOK":"/Users/haghighi/Library/Application Support/Code/1.11-main.sock","VSCODE_CODE_CACHE_PATH":"/Users/haghighi/Library/Application Support/Code/CachedData/e7fb5e96c0730b9deb70b33781f98e2f35975036","LC_CTYPE":"C.UTF-8","npm_config_user_agent":"npm/11.6.2 node/v23.7.0 darwin arm64 workspaces/false","VSCODE_PID":"672","INFOPATH":"/opt/homebrew/share/info:/opt/homebrew/share/info:","HOMEBREW_CELLAR":"/opt/homebrew/Cellar","GIT_PAGER":"cat","VSCODE_CWD":"/","SECURITYSESSIONID":"186b2","DEBUG":"release","npm_node_execpath":"/opt/homebrew/Cellar/node/23.7.0/bin/node","npm_config_prefix":"/opt/homebrew","COLORTERM":"","CODEX_INTERNAL_ORIGINATOR_OVERRIDE":"codex_vscode","IS_FIREBASE_CLI":"true","GCLOUD_PROJECT":"demo-boardly","FIREBASE_CONFIG":"{\"projectId\":\"demo-boardly\",\"storageBucket\":\"demo-boardly.appspot.com\",\"databaseURL\":\"https://demo-boardly.firebaseio.com\"}","FIREBASE_EMULATOR_HUB":"127.0.0.1:4400","FIREBASE_AUTH_EMULATOR_HOST":"127.0.0.1:9099","FIRESTORE_EMULATOR_HOST":"127.0.0.1:8080","FIREBASE_FIRESTORE_EMULATOR_ADDRESS":"127.0.0.1:8080"}
+[debug] [2026-04-11T22:01:05.606Z] Apr 11, 2026 6:01:05 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:01:05 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected non-HTTP/2 connection.\n"}}
+[debug] [2026-04-11T22:01:05.691Z] Apr 11, 2026 6:01:05 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:01:05 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T22:01:06.244Z] Apr 11, 2026 6:01:06 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:01:06 P.M. io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected HTTP/2 connection.\n"}}
+[debug] [2026-04-11T22:01:06.610Z] Apr 11, 2026 6:01:06 P.M. com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+WARNING: Operation failed: 
+evaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96
+com.google.cloud.datastore.core.exception.DatastoreException: 
+evaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96
+	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:152)
+	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:349)
+	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:326)
+	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.checkCommit(DefaultEmulatorRulesAuthorizer.java:114)
+	at com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.commitHelper(FirestoreEmulatorHelper.java:385)
+	at com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.internalCommit(FirestoreEmulatorHelper.java:339)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.internalCommit(CloudFirestoreV1.java:1243)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.write(CloudFirestoreV1.java:1231)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.handleRequest(CloudFirestoreV1WriteStream.java:222)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.write(CloudFirestoreV1WriteStream.java:144)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:99)
+	at com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:27)
+	at io.grpc.stub.ServerCalls$StreamingServerCallHandler$StreamingServerCallListener.onMessage(ServerCalls.java:262)
+	at io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)
+	at io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)
+	at io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)
+	at io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)
+	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailableInternal(ServerCallImpl.java:334)
+	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailable(ServerCallImpl.java:319)
+	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1MessagesAvailable.runInContext(ServerImpl.java:834)
+	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Apr 11, 2026 6:01:06 P.M. com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError\nWARNING: Operation failed: \nevaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96\ncom.google.cloud.datastore.core.exception.DatastoreException: \nevaluation error at L96:34 for 'create' @ L96, evaluation error at L96:34 for 'update' @ L96, false for 'create' @ L96\n\tat com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:152)\n\tat com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:349)\n\tat com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:326)\n\tat com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.checkCommit(DefaultEmulatorRulesAuthorizer.java:114)\n\tat com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.commitHelper(FirestoreEmulatorHelper.java:385)\n\tat com.google.cloud.datastore.emulator.impl.firestore.FirestoreEmulatorHelper.internalCommit(FirestoreEmulatorHelper.java:339)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.internalCommit(CloudFirestoreV1.java:1243)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1.write(CloudFirestoreV1.java:1231)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.handleRequest(CloudFirestoreV1WriteStream.java:222)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.write(CloudFirestoreV1WriteStream.java:144)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:99)\n\tat com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1WriteStream.onNext(CloudFirestoreV1WriteStream.java:27)\n\tat io.grpc.stub.ServerCalls$StreamingServerCallHandler$StreamingServerCallListener.onMessage(ServerCalls.java:262)\n\tat io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)\n\tat io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)\n\tat io.grpc.ForwardingServerCallListener.onMessage(ForwardingServerCallListener.java:33)\n\tat io.grpc.Contexts$ContextualizedServerCallListener.onMessage(Contexts.java:76)\n\tat io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailableInternal(ServerCallImpl.java:334)\n\tat io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.messagesAvailable(ServerCallImpl.java:319)\n\tat io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1MessagesAvailable.runInContext(ServerImpl.java:834)\n\tat io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\n\tat io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\n\tat java.base/java.lang.Thread.run(Thread.java:1570)\n\n"}}
+[info] ✔  Script exited successfully (code 0) 
+[info] i  emulators: Shutting down emulators. {"metadata":{"emulator":{"name":"hub"},"message":"Shutting down emulators."}}
+[info] i  firestore: Stopping Firestore Emulator {"metadata":{"emulator":{"name":"firestore"},"message":"Stopping Firestore Emulator"}}
+[debug] [2026-04-11T22:01:07.314Z] *** shutting down gRPC server since JVM is shutting down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** shutting down gRPC server since JVM is shutting down\n"}}
+[debug] [2026-04-11T22:01:07.317Z] *** server shut down
+ {"metadata":{"emulator":{"name":"firestore"},"message":"*** server shut down\n"}}
+[info] i  auth: Stopping Authentication Emulator {"metadata":{"emulator":{"name":"auth"},"message":"Stopping Authentication Emulator"}}
+[info] i  hub: Stopping emulator hub {"metadata":{"emulator":{"name":"hub"},"message":"Stopping emulator hub"}}
+[info] i  logging: Stopping Logging Emulator {"metadata":{"emulator":{"name":"logging"},"message":"Stopping Logging Emulator"}}
+[debug] [2026-04-11T22:01:07.693Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[debug] [2026-04-11T22:01:07.746Z] Found emulator hub locator: {"version":"15.14.0","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":60217}

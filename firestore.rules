@@ -1,0 +1,156 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function workspacePath(workspaceId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId);
+    }
+
+    function membershipPath(workspaceId, userId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/memberships/$(userId);
+    }
+
+    function invitePath(workspaceId) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/invites/$(request.auth.token.email);
+    }
+
+    function isWorkspaceMember(workspaceId) {
+      return signedIn() && exists(membershipPath(workspaceId, request.auth.uid));
+    }
+
+    function isWorkspaceMemberAfter(workspaceId) {
+      return signedIn() && existsAfter(membershipPath(workspaceId, request.auth.uid));
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isWorkspaceMember(workspaceId)
+        && get(membershipPath(workspaceId, request.auth.uid)).data.role == "owner";
+    }
+
+    function hasWorkspaceInvite(workspaceId) {
+      return signedIn()
+        && request.auth.token.email != null
+        && exists(invitePath(workspaceId));
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if isWorkspaceMember(workspaceId);
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.archivedState == "active";
+      allow update: if isWorkspaceOwner(workspaceId);
+      allow delete: if false;
+
+      match /memberships/{userId} {
+        allow read: if isWorkspaceMember(workspaceId)
+          || (signedIn() && resource.data.userId == request.auth.uid);
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.workspaceId == workspaceId
+          && (
+            (
+              getAfter(workspacePath(workspaceId)).data.createdBy == request.auth.uid
+              && request.resource.data.role == "owner"
+            )
+            || (
+              hasWorkspaceInvite(workspaceId)
+              && get(invitePath(workspaceId)).data.role == request.resource.data.role
+            )
+          );
+        allow update: if isWorkspaceOwner(workspaceId);
+        allow delete: if false;
+      }
+
+      match /invites/{inviteId} {
+        allow read: if isWorkspaceOwner(workspaceId)
+          || (
+            signedIn()
+            && request.auth.token.email != null
+            && resource.data.emailLower == request.auth.token.email
+          );
+        allow create: if isWorkspaceOwner(workspaceId)
+          && request.resource.data.workspaceId == workspaceId;
+        allow update: if isWorkspaceOwner(workspaceId)
+          || (
+            signedIn()
+            && request.auth.token.email != null
+            && resource.data.emailLower == request.auth.token.email
+            && request.resource.data.status == "accepted"
+          );
+        allow delete: if isWorkspaceOwner(workspaceId);
+      }
+
+      match /projects/{projectId} {
+        allow read: if isWorkspaceMember(workspaceId);
+        allow create, update: if isWorkspaceMemberAfter(workspaceId)
+          && request.resource.data.workspaceId == workspaceId;
+        allow delete: if false;
+
+        match /folders/{folderId} {
+          allow read: if isWorkspaceMember(workspaceId);
+          allow create, update: if isWorkspaceMemberAfter(workspaceId)
+            && request.resource.data.workspaceId == workspaceId
+            && request.resource.data.projectId == projectId;
+          allow delete: if false;
+        }
+
+        match /documents/{documentId} {
+          allow read: if isWorkspaceMember(workspaceId);
+          allow create, update: if isWorkspaceMemberAfter(workspaceId)
+            && request.resource.data.workspaceId == workspaceId
+            && request.resource.data.projectId == projectId;
+          allow delete: if false;
+
+          match /updates/{updateId} {
+            allow read: if isWorkspaceMember(workspaceId);
+            allow create: if isWorkspaceMemberAfter(workspaceId);
+            allow update, delete: if false;
+          }
+
+          match /presence/{presenceId} {
+            allow read: if isWorkspaceMember(workspaceId);
+            allow create, update, delete: if isWorkspaceMemberAfter(workspaceId)
+              && request.auth.uid == presenceId;
+          }
+        }
+
+        match /boards/{boardId} {
+          allow read: if isWorkspaceMember(workspaceId);
+          allow create, update: if isWorkspaceMemberAfter(workspaceId)
+            && request.resource.data.workspaceId == workspaceId
+            && request.resource.data.projectId == projectId;
+          allow delete: if false;
+
+          match /columns/{columnId} {
+            allow read: if isWorkspaceMember(workspaceId);
+            allow create, update: if isWorkspaceMemberAfter(workspaceId)
+              && request.resource.data.workspaceId == workspaceId
+              && request.resource.data.projectId == projectId
+              && request.resource.data.boardId == boardId;
+            allow delete: if false;
+          }
+
+          match /cards/{cardId} {
+            allow read: if isWorkspaceMember(workspaceId);
+            allow create, update: if isWorkspaceMemberAfter(workspaceId)
+              && request.resource.data.workspaceId == workspaceId
+              && request.resource.data.projectId == projectId
+              && request.resource.data.boardId == boardId;
+            allow delete: if false;
+          }
+        }
+      }
+    }
+  }
+}
